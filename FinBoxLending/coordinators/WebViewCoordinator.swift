@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIKit
 import WebKit
 
 /// WebViewCoordinator is a class responsible for coordinating interactions between the WebView and other components.
@@ -19,9 +20,21 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, URLSessionDownloadDele
     var pageLoadTimer: Timer?
     let maxLoadTime: TimeInterval = 30
     var initialUrlString: String?
-    
+
+    /// Schemes the web view loads itself. Anything else (e.g. `jiofinance://`, `upi://`, `tel:`) is an app link
+    /// that WKWebView cannot load, so it is handed to iOS instead.
+    /// `about:` is needed for `loadHTMLString(_:baseURL: nil)` (timeout page) and iframes; `blob:`/`data:` for PDF flows.
+    static let inWebViewSchemes: Set<String> = ["http", "https", "about", "blob", "data"]
+
+    /// Returns true when the URL should be opened by iOS rather than loaded in the web view.
+    static func shouldOpenExternally(_ url: URL) -> Bool {
+        guard let scheme = url.scheme?.lowercased() else { return false }
+        return !inWebViewSchemes.contains(scheme)
+    }
+
     /// WKNavigationDelegate method called when the web view is about to navigate to a new URL.
-    /// Allows the coordinator to intercept and handle certain navigation actions, such as downloading content.
+    /// Allows the coordinator to intercept and handle certain navigation actions, such as downloading content
+    /// and opening app deeplinks (custom URL schemes) outside the web view.
     /// - Parameters:
     ///    - webView: The web view that triggered the navigation action.
     ///    - navigationAction: Information about the navigation action, including the URL request.
@@ -39,7 +52,18 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, URLSessionDownloadDele
                 return
             }
         }
-        
+
+        // Hand app deeplinks to iOS (same as Android's ACTION_VIEW intent in MainWebViewClient)
+        if let url = navigationAction.request.url, Self.shouldOpenExternally(url) {
+            decisionHandler(.cancel)
+            UIApplication.shared.open(url, options: [:]) { opened in
+                if !opened {
+                    debugPrint("No app available to open url: \(url)")
+                }
+            }
+            return
+        }
+
         decisionHandler(.allow)
     }
     
