@@ -21,6 +21,8 @@ Pods/
 DerivedData/
 build/
 
+SampleApp/Config/Secrets.xcconfig
+
 # Fastlane
 fastlane/report.xml
 fastlane/Preview.html

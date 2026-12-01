@@ -15,7 +15,7 @@ import Combine
 struct ContentView: View {
     @State var isLendingScreenShown = false
     @StateObject private var viewModel = ContentViewModel()
-    
+
     var body: some View {
         NavigationStack {
             VStack {
@@ -26,26 +26,35 @@ struct ContentView: View {
             .padding()
         }
     }
-    
+
     var lendingButton: some View {
         Button("Start Lending") {
             isLendingScreenShown = true
         }
         .buttonStyle(.borderedProminent)
     }
-    
+
     func startLendingView() -> some View {
         let _ = FinBoxLending.Builder()
-            .apiKey(key: "OmEyhhucWLvaBdOfngrgwwJvSoVpjeWJsAFB")
-            .customerID(id: "FB_MC_yU3iSOSsWvakje62NTeV")
-            .userToken(token: "hGWvgTBiCvGIZopLxRQJpEOOBolNyvdGGtuFEOZgqyORBdvUebLnoxFUzVexDgFk")
-            .environment(env: "UAT5")
+            .apiKey(key: SampleConfig.value("FinBoxApiKey"))
+            .customerID(id: SampleConfig.value("FinBoxCustomerID"))
+            .userToken(token: SampleConfig.value("FinBoxUserToken"))
+            .environment(env: SampleConfig.value("FinBoxEnvironment"))
             .build()
-        
+
         return LendingView { payload in
             debugPrint("AS>> Received Status Code", payload.code ?? "empty")
             isLendingScreenShown = false
         }.navigationBarHidden(true)
+    }
+}
+
+/// Reads SampleApp credentials injected from SampleApp/Config/Secrets.xcconfig via Info.plist.
+private enum SampleConfig {
+    static func value(_ key: String) -> String {
+        let value = Bundle.main.object(forInfoDictionaryKey: key) as? String ?? ""
+        assert(!value.isEmpty, "\(key) is empty. Add it to SampleApp/Config/Secrets.xcconfig (keys listed in SampleApp.xcconfig).")
+        return value
     }
 }
 

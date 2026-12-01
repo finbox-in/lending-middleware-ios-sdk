@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<dict/>
+<dict>
+	<key>FinBoxApiKey</key>
+	<string>$(FINBOX_API_KEY)</string>
+	<key>FinBoxCustomerID</key>
+	<string>$(FINBOX_CUSTOMER_ID)</string>
+	<key>FinBoxUserToken</key>
+	<string>$(FINBOX_USER_TOKEN)</string>
+	<key>FinBoxEnvironment</key>
+	<string>$(FINBOX_ENVIRONMENT)</string>
+</dict>
 </plist>

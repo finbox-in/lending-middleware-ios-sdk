@@ -1,0 +1,7 @@
+
+// Create a new file  Secrets.xcconfig in this  folder and fill in the add these key-values. it will be git ignored
+// FINBOX_API_KEY = xxx
+// FINBOX_CUSTOMER_ID = yyy
+// FINBOX_USER_TOKEN = zzz
+// FINBOX_ENVIRONMENT = UAT5
+#include? "Secrets.xcconfig"
