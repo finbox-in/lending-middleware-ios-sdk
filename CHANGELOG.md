@@ -1,5 +1,11 @@
 #  FinBox Lending iOS SDK
 
+## 0.3.4
+
+Open app deeplinks and other non-web links (e.g. jiofinance://, upi://, tel:) outside the web view via iOS
+Move SampleApp credentials to a gitignored Secrets.xcconfig
+
+
 ## 0.3.3
 
 Add new error codes
