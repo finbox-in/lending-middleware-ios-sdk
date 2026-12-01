@@ -36,16 +36,25 @@ struct ContentView: View {
 
     func startLendingView() -> some View {
         let _ = FinBoxLending.Builder()
-            .apiKey(key: "tBChwSqdiHnAcTvVJyVtoeOYObhaeCvbDfcZ")
-            .customerID(id: "BHIM_TEST_USER_1")
-            .userToken(token: "NNNDFkkdkrhjdyAkJlfViVyIvijuXPSXRTXllHTIIxlunOSuJLrOxeSOXAfOJwCr")
-            .environment(env: "UAT5")
+            .apiKey(key: SampleConfig.value("FinBoxApiKey"))
+            .customerID(id: SampleConfig.value("FinBoxCustomerID"))
+            .userToken(token: SampleConfig.value("FinBoxUserToken"))
+            .environment(env: SampleConfig.value("FinBoxEnvironment"))
             .build()
 
         return LendingView { payload in
             debugPrint("AS>> Received Status Code", payload.code ?? "empty")
             isLendingScreenShown = false
         }.navigationBarHidden(true)
+    }
+}
+
+/// Reads SampleApp credentials injected from SampleApp/Config/Secrets.xcconfig via Info.plist.
+private enum SampleConfig {
+    static func value(_ key: String) -> String {
+        let value = Bundle.main.object(forInfoDictionaryKey: key) as? String ?? ""
+        assert(!value.isEmpty, "\(key) is empty. Add it to SampleApp/Config/Secrets.xcconfig (keys listed in SampleApp.xcconfig).")
+        return value
     }
 }
 
