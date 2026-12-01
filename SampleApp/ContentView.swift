@@ -15,7 +15,7 @@ import Combine
 struct ContentView: View {
     @State var isLendingScreenShown = false
     @StateObject private var viewModel = ContentViewModel()
-    
+
     var body: some View {
         NavigationStack {
             VStack {
@@ -26,22 +26,22 @@ struct ContentView: View {
             .padding()
         }
     }
-    
+
     var lendingButton: some View {
         Button("Start Lending") {
             isLendingScreenShown = true
         }
         .buttonStyle(.borderedProminent)
     }
-    
+
     func startLendingView() -> some View {
         let _ = FinBoxLending.Builder()
-            .apiKey(key: "OmEyhhucWLvaBdOfngrgwwJvSoVpjeWJsAFB")
-            .customerID(id: "FB_MC_yU3iSOSsWvakje62NTeV")
-            .userToken(token: "hGWvgTBiCvGIZopLxRQJpEOOBolNyvdGGtuFEOZgqyORBdvUebLnoxFUzVexDgFk")
+            .apiKey(key: "tBChwSqdiHnAcTvVJyVtoeOYObhaeCvbDfcZ")
+            .customerID(id: "BHIM_TEST_USER_1")
+            .userToken(token: "NNNDFkkdkrhjdyAkJlfViVyIvijuXPSXRTXllHTIIxlunOSuJLrOxeSOXAfOJwCr")
             .environment(env: "UAT5")
             .build()
-        
+
         return LendingView { payload in
             debugPrint("AS>> Received Status Code", payload.code ?? "empty")
             isLendingScreenShown = false
